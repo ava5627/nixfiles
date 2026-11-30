@@ -13,40 +13,6 @@
 	display: none
 }
 
-.required-tags .category-multi {
-	background-position-x: 150px !important;
-	display: grid !important;
-	grid-template-columns: 1fr 1fr;
-}
-
-.category-multi>.F-F {
-	background-color: #ff000f;
-}
-
-.category-multi>.F-M {
-	background-color: #84006f;
-}
-
-.category-multi>.M-M {
-	background-color: #003698;
-}
-
-.category-multi>.Gen {
-	background-color: #9bc000;
-}
-
-.category-multi>.Other {
-	background-color: #000;
-}
-
-.category-multi>.Multi {
-	background-color: #ccc;
-}
-
-.category-multi>.text {
-	display: none !important;
-}
-
 .has-kudos,
 .has-kudos.marked-seen {
 	background: var(--bg-img-kudosed) left no-repeat, var(--bg-img-seen) left repeat-y !important;
@@ -293,16 +259,16 @@ dl.is-bookmarked.marked-seen {
 	display: none !important
 }
 
-.kh-kudosed-display-collapse .collapsed-blurb.has-kudos .mystery .icon,
-.kh-kudosed-display-collapse .collapsed-blurb.has-kudos .required-tags,
-.kh-seen-display-collapse .collapsed-blurb.marked-seen .mystery .icon,
-.kh-seen-display-collapse .collapsed-blurb.marked-seen .required-tags,
-.kh-skipped-display-collapse .collapsed-blurb.skipped-work .mystery .icon,
-.kh-skipped-display-collapse .collapsed-blurb.skipped-work .required-tags {
-	opacity: .6;
-	transform: scale(.4);
-	transform-origin: top left
-}
+/* .kh-kudosed-display-collapse .collapsed-blurb.has-kudos .mystery .icon, */
+/* .kh-kudosed-display-collapse .collapsed-blurb.has-kudos .required-tags, */
+/* .kh-seen-display-collapse .collapsed-blurb.marked-seen .mystery .icon, */
+/* .kh-seen-display-collapse .collapsed-blurb.marked-seen .required-tags, */
+/* .kh-skipped-display-collapse .collapsed-blurb.skipped-work .mystery .icon, */
+/* .kh-skipped-display-collapse .collapsed-blurb.skipped-work .required-tags { */
+/* 	opacity: .6; */
+/* 	transform: scale(.4); */
+/* 	transform-origin: top left */
+/* } */
 
 .kh-kudosed-display-collapse .collapsed-blurb.has-kudos .header,
 .kh-seen-display-collapse .collapsed-blurb.marked-seen .header,
@@ -311,11 +277,11 @@ dl.is-bookmarked.marked-seen {
 	cursor: zoom-in
 }
 
-.kh-kudosed-display-collapse .collapsed-blurb.has-kudos .header .heading,
-.kh-seen-display-collapse .collapsed-blurb.marked-seen .header .heading,
-.kh-skipped-display-collapse .collapsed-blurb.skipped-work .header .heading {
-	margin-left: 32px
-}
+/* .kh-kudosed-display-collapse .collapsed-blurb.has-kudos .header .heading, */
+/* .kh-seen-display-collapse .collapsed-blurb.marked-seen .header .heading, */
+/* .kh-skipped-display-collapse .collapsed-blurb.skipped-work .header .heading { */
+/* 	margin-left: 32px */
+/* } */
 
 .kh-kudosed-display-collapse .has-kudos:not(.collapsed-blurb) .header,
 .kh-seen-display-collapse .marked-seen:not(.collapsed-blurb) .header,
