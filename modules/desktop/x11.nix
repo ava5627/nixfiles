@@ -36,6 +36,7 @@ with lib.my; {
       xdotool # keyboard and mouse automation
       xev # event viewer
       xcolor
+      arandr # screen layout editor
     ];
     services.libinput = {
       enable = true;

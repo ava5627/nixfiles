@@ -64,7 +64,6 @@ in {
 
     environment.systemPackages = with pkgs; [
       qalculate-gtk # calculator
-      arandr # screen layout editor
       insync # google drive sync
       pcmanfm # file manager
       lxmenu-data # adds applications to the open-with menu
