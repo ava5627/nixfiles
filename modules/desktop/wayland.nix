@@ -10,10 +10,22 @@ with lib.my; let
 in {
   options.modules.desktop.wayland.enable = mkBool true "Wayland";
   config = mkIf cfg.enable {
-    modules.desktop.rofi.wayland = true;
 
     environment.systemPackages = with pkgs; [
       wl-clipboard
+      wlr-randr
     ];
+    home = {
+      services.way-displays = {
+        enable = true;
+        settings = {
+          ORDER = [
+            "DP-2"
+            "DP-4"
+            "DP-0"
+          ];
+        };
+      };
+    };
   };
 }

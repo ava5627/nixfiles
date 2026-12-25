@@ -55,7 +55,8 @@
     portal = {
       enable = true;
       config.common.default = "*";
-      extraPortals = [pkgs.xdg-desktop-portal-xapp];
+      wlr.enable = true;
+      # extraPortals = [pkgs.xdg-desktop-portal-xapp];
     };
   };
   home.xdg = {
