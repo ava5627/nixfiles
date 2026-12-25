@@ -21,8 +21,8 @@ in {
         settings = {
           ORDER = [
             "DP-2"
-            "DP-4"
-            "DP-0"
+            "DP-3"
+            "DP-1"
           ];
         };
       };
