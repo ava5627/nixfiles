@@ -10,12 +10,12 @@ with lib.my; let
 in {
   options.modules.desktop.wayland.enable = mkBool true "Wayland";
   config = mkIf cfg.enable {
-
     environment.systemPackages = with pkgs; [
       wl-clipboard
       wlr-randr
     ];
     home = {
+      systemd.user.services.way-displays.Unit.ConditionEnvironment = mkOverride 1000 "";
       services.way-displays = {
         enable = true;
         settings = {
