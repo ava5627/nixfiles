@@ -13,6 +13,7 @@
         others.enable = true;
       };
       qtile.enable = true;
+      hyprland.enable = true;
     };
     dev.latex.enable = true;
     services = {

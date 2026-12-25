@@ -15,7 +15,6 @@ in {
       wlr-randr
     ];
     home = {
-      systemd.user.services.way-displays.Unit.ConditionEnvironment = mkOverride 1000 "";
       services.way-displays = {
         enable = true;
         settings = {
