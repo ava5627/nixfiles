@@ -50,7 +50,7 @@ in {
               wallpaper = [
                 {
                   monitor = "";
-                  path = "${config.home.xdg.configHome}/hypr/camp_fire.jpg";
+                  path = "${config.home.xdg.configHome}/hypr/wallpaper.jpg";
                   fit_mode = "fill";
                 }
               ];
