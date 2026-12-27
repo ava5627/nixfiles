@@ -50,6 +50,7 @@ in {
           hyprpaper = {
             enable = true;
             settings = {
+              splash = false;
               wallpaper = [
                 {
                   monitor = "";
