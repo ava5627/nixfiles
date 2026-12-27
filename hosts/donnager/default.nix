@@ -22,6 +22,9 @@
   };
   services.hardware.openrgb.enable = true;
   modules.autoStart = ["openrgb -p Off"];
+  home.wayland.windowManager.hyprland.extraLuaFiles = {
+    "hyprdisplays.lua" = ./hyprdisplays.lua;
+  };
   environment.systemPackages = [
     pkgs.my.vscode-factoriomod-debug
   ];
