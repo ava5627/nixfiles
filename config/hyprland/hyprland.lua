@@ -394,15 +394,15 @@ hl.window_rule({
 })
 
 local workspace_monitors = {
-    1 = "DP-3",
-    2 = "DP-3",
-    3 = "DP-3",
-    4 = "DP-1",
-    5 = "DP-1",
-    6 = "DP-1",
-    7 = "DP-2",
-    8 = "DP-2",
-    9 = "DP-2",
+    "DP-3",
+    "DP-3",
+    "DP-3",
+    "DP-1",
+    "DP-1",
+    "DP-1",
+    "DP-2",
+    "DP-2",
+    "DP-2",
 }
 for i = 1, 9 do
     hl.workspace_rule({
