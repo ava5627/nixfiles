@@ -98,7 +98,7 @@ in {
             settings = {
               modules = {
                 center = [
-                  "Window Title"
+                  "WindowTitle"
                 ];
                 left = [
                   "Workspaces"
@@ -126,7 +126,7 @@ in {
               };
               systeminfo = {
                 temperature = {
-                  units = "C";
+                  units = "Celsius";
                 };
               };
               appearance = {
