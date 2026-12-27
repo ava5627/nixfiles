@@ -64,6 +64,17 @@ in {
               workspaces = {
                 visibility_mode = "MonitorSpecific";
               };
+              tempo = {
+                clock_format = "%a %d %b %I:%M";
+                weather_location = {
+                  City = "Denver";
+                };
+              };
+              appearance = {
+                bar = {
+                  surface = "solid";
+                };
+              };
             };
           };
         };
