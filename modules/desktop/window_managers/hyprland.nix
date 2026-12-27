@@ -16,6 +16,7 @@ in {
   config = mkMerge [
     (mkIf (cfg.enable) {
       modules.desktop.wayland.enable = true;
+      home.programs.feh.enable = true;
       programs.hyprland = {
         enable = true;
         withUWSM = true;
