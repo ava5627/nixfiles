@@ -30,6 +30,11 @@ in {
           plugins = [
             hyprcapture
           ];
+          package = hyprpkgs.hyprland;
+          portalPackage = hyprpkgs.xdg-desktop-portal-hyprland;
+          extraLuaFiles = {
+            "hyprmain.lua" = "${config.dotfiles.config}/hyprland/hyprland.lua";
+          };
         };
         services = {
           hyprpaper = {

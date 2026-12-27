@@ -19,7 +19,7 @@
       url = "github:Mic92/sops-nix";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-    hyprland.url = "github:hyprwm/Hyprland";
+    hyprland.url = "github:hyprwm/Hyprland/v0.57.2";
     hyprcapture = {
       url = "github:gfhdhytghd/HyprCapture";
       inputs.hyprland.follows = "hyprland";
