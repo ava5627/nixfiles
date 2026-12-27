@@ -14,17 +14,5 @@ in {
       wl-clipboard
       wlr-randr
     ];
-    home = {
-      services.way-displays = {
-        enable = true;
-        settings = {
-          ORDER = [
-            "DP-2"
-            "DP-3"
-            "DP-1"
-          ];
-        };
-      };
-    };
   };
 }
