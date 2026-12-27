@@ -58,6 +58,29 @@ in {
           };
           swaync = {
             enable = true;
+            settings = {
+              widgets = [
+                "title"
+                "dnd"
+                "menubar"
+                "mpris"
+                "volume"
+                "notifications"
+              ];
+              # widget-config = {
+              #   menubar = {
+              #     "buttons#color" = {
+              #       label = "Color Picker";
+              #       actions = [
+              #         {
+              #           label = "Pick Color";
+              #           command = "hyprpicker";
+              #         }
+              #       ];
+              #     };
+              #   };
+              # };
+            };
           };
         };
         programs = {
