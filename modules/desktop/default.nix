@@ -27,9 +27,9 @@ in {
       };
     };
     modules.desktop = {
-      dunst.enable = true;
+      dunst.enable = mkDefault true;
       firefox.enable = true;
-      flameshot.enable = true;
+      flameshot.enable = mkDefault true;
       kitty.enable = true;
       zathura.enable = true;
       discord.enable = true;
@@ -71,7 +71,7 @@ in {
       geeqie # image viewer
       gimp3 # image editor
       vlc # media player
-      polkit_gnome # polkit authentication agent
+      # polkit_gnome # polkit authentication agent
       libnotify # notifications
       kdePackages.kdenlive # video editor
       libreoffice # office suite
@@ -88,19 +88,19 @@ in {
     ];
     programs.appimage.enable = true;
     security.polkit.enable = true;
-    systemd.user.services.polkit-gnome-authentication-agent-1 = {
-      description = "PolicyKit Authentication Agent";
-      wantedBy = ["graphical-session.target"];
-      wants = ["graphical-session.target"];
-      after = ["graphical-session.target"];
-      serviceConfig = {
-        Type = "simple";
-        ExecStart = "${pkgs.polkit_gnome}/libexec/polkit-gnome-authentication-agent-1";
-        Restart = "on-failure";
-        RestartSec = 1;
-        TimeoutStopSec = 10;
-      };
-    };
+    # systemd.user.services.polkit-gnome-authentication-agent-1 = {
+    #   description = "PolicyKit Authentication Agent";
+    #   wantedBy = ["graphical-session.target"];
+    #   wants = ["graphical-session.target"];
+    #   after = ["graphical-session.target"];
+    #   serviceConfig = {
+    #     Type = "simple";
+    #     ExecStart = "${pkgs.polkit_gnome}/libexec/polkit-gnome-authentication-agent-1";
+    #     Restart = "on-failure";
+    #     RestartSec = 1;
+    #     TimeoutStopSec = 10;
+    #   };
+    # };
     modules.autoStart =
       optionals cfg.insync.autoStart ["insync start"];
   };

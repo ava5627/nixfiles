@@ -2,35 +2,69 @@
   config,
   lib,
   pkgs,
+  inputs,
+  system,
   ...
 }:
 with lib;
 with lib.my; let
   cfg = config.modules.desktop.hyprland;
+  hyprpkgs = inputs.hyprland.packages.${system};
+  hyprcapture = inputs.hyprcapture.packages.${system}.hyprcapture;
 in {
   options.modules.desktop.hyprland.enable = mkEnableOption "hyprland";
-  config = mkIf cfg.enable {
-    modules.desktop.wayland.enable = true;
-    programs.hyprland = {
-      enable = true;
-      withUWSM = true;
-      xwayland.enable = true;
-    };
-    home = {
-      # wayland.windowManager.hyprland = {
-      #   enable = true;
-      #   settings = {
-      #   };
-      # };
-      services = {
-        hyprpaper = {
+  config = mkMerge [
+    (mkIf (cfg.enable) {
+      modules.desktop.wayland.enable = true;
+      programs.hyprland = {
+        enable = true;
+        withUWSM = true;
+        xwayland.enable = true;
+        package = hyprpkgs.hyprland;
+        portalPackage = hyprpkgs.xdg-desktop-portal-hyprland;
+      };
+      home = {
+        wayland.windowManager.hyprland = {
           enable = true;
+          configType = "lua";
+          plugins = [
+            hyprcapture
+          ];
+        };
+        services = {
+          hyprpaper = {
+            enable = true;
+            settings = {
+              wallpaper = [
+                {
+                  monitor = "";
+                  path = "${config.dotfiles.config}/camp_fire.jpg";
+                  mode = "fill";
+                }
+              ];
+            };
+          };
+          hyprpolkitagent = {
+            enable = true;
+          };
+        };
+        programs = {
+          hyprtoolkit = {
+            enable = true;
+          };
         };
       };
-    };
-    services.displayManager.sddm.wayland.enable = true;
-    environment.systemPackages = with pkgs; [
-      hyprpicker
-    ];
-  };
+      services.displayManager.sddm.wayland.enable = true;
+      environment.systemPackages = with pkgs; [
+        hyprpicker
+        hyprshutdown
+      ];
+    })
+    {
+      nix.settings = {
+        substituters = ["https://hyprland.cachix.org"];
+        trusted-public-keys = ["hyprland.cachix.org-1:a7pgxzMz7+chwVL3/pzj6jIBMioiJM7ypFP8PwtkuGc="];
+      };
+    }
+  ];
 }
