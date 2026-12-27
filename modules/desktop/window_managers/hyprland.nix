@@ -24,7 +24,7 @@ in {
         portalPackage = hyprpkgs.xdg-desktop-portal-hyprland;
       };
       modules.desktop = {
-        dunst.enable = false;
+        dunst.enable = true;
         flameshot.enable = false;
       };
       home = {
@@ -48,7 +48,7 @@ in {
                 {
                   monitor = "";
                   path = "${config.dotfiles.config}/camp_fire.jpg";
-                  mode = "fill";
+                  fit_mode = "fill";
                 }
               ];
             };
@@ -57,7 +57,7 @@ in {
             enable = true;
           };
           swaync = {
-            enable = true;
+            enable = false;
             settings = {
               widgets = [
                 "title"
