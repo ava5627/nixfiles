@@ -57,6 +57,7 @@ in {
           hyprtoolkit = {
             enable = true;
           };
+          ashell.enable = true;
         };
       };
       services.displayManager.sddm.wayland.enable = true;
