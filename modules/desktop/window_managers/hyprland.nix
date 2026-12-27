@@ -24,7 +24,6 @@ in {
         portalPackage = hyprpkgs.xdg-desktop-portal-hyprland;
       };
       modules.desktop = {
-        dunst.enable = true;
         flameshot.enable = false;
       };
       home = {
@@ -59,32 +58,32 @@ in {
           hyprpolkitagent = {
             enable = true;
           };
-          swaync = {
-            enable = false;
-            settings = {
-              widgets = [
-                "title"
-                "dnd"
-                "menubar"
-                "mpris"
-                "volume"
-                "notifications"
-              ];
-              # widget-config = {
-              #   menubar = {
-              #     "buttons#color" = {
-              #       label = "Color Picker";
-              #       actions = [
-              #         {
-              #           label = "Pick Color";
-              #           command = "hyprpicker";
-              #         }
-              #       ];
-              #     };
-              #   };
-              # };
-            };
-          };
+          # swaync = {
+          #   enable = false;
+          #   settings = {
+          #     widgets = [
+          #       "title"
+          #       "dnd"
+          #       "menubar"
+          #       "mpris"
+          #       "volume"
+          #       "notifications"
+          #     ];
+          #     # widget-config = {
+          #     #   menubar = {
+          #     #     "buttons#color" = {
+          #     #       label = "Color Picker";
+          #     #       actions = [
+          #     #         {
+          #     #           label = "Pick Color";
+          #     #           command = "hyprpicker";
+          #     #         }
+          #     #       ];
+          #     #     };
+          #     #   };
+          #     # };
+          #   };
+          # };
         };
         programs = {
           hyprtoolkit = {
