@@ -5,12 +5,14 @@ CONFIGDIR=$DOTDIR/config
 
 declare -A config_list
 config_list[qtile]=$XDG_CONFIG_HOME/qtile
+config_list[hypr]=$XDG_CONFIG_HOME/hypr
 config_list[nvim]=$XDG_CONFIG_HOME/nvim
 config_list[nixos]=$DOTDIR
 config_list[keyboard]=~/repos/glove/
 
 declare -A icons_list
 icons_list[qtile]=desktop
+icons_list[hypr]=desktop
 icons_list[nvim]=nvim
 icons_list[nixos]=nix-snowflake
 icons_list[keyboard]=keyboard

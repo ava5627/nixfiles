@@ -23,6 +23,10 @@ in {
         package = hyprpkgs.hyprland;
         portalPackage = hyprpkgs.xdg-desktop-portal-hyprland;
       };
+      modules.desktop = {
+        dunst.enable = false;
+        flameshot.enable = false;
+      };
       home = {
         wayland.windowManager.hyprland = {
           enable = true;
@@ -50,6 +54,9 @@ in {
             };
           };
           hyprpolkitagent = {
+            enable = true;
+          };
+          swaync = {
             enable = true;
           };
         };
