@@ -23,7 +23,7 @@ case $chosen in
         systemctl reboot
         ;;
     $lock)
-        echo "does nothing"
+        hyprshutdown
         ;;
     $suspend)
         systemctl suspend
