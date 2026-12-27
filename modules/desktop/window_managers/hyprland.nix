@@ -33,7 +33,7 @@ in {
           package = hyprpkgs.hyprland;
           portalPackage = hyprpkgs.xdg-desktop-portal-hyprland;
           extraConfig = ''
-            require("hypermain")
+            require("hyprmain")
           '';
         };
         services = {
