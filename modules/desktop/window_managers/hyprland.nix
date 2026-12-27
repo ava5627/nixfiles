@@ -43,9 +43,27 @@ in {
           extraConfig = ''
             require("hyprmain")
           '';
+          extraLuaFiles = {
+            "autostart.lua" =
+              /*
+              lua
+              */
+              ''
+                hl.on("hyprland.start", function ()
+                  hl.dispach(hl.dsp.exec_cmd("${concatStringsSep "\"))\n  hl.dispach(hl.dsp.exec_cmd(\"" config.modules.autoStart}"))
+                end)
+              '';
+          };
         };
         xdg.configFile = {
           "hypr/wallpaper.jpg".source = "${config.dotfiles.config}/camp_fire.jpg";
+          "autostart.sh" = {
+            text = ''
+              #!/usr/bin/env bash
+              ${concatStringsSep " &\n" config.modules.autoStart} &
+            '';
+            executable = true;
+          };
         };
         services = {
           hyprpaper = {
