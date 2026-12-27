@@ -50,7 +50,7 @@ in {
               */
               ''
                 hl.on("hyprland.start", function ()
-                  hl.dsp.exec_cmd("${concatStringsSep " & " config.modules.autoStart}")
+                  hl.dispatch(hl.dsp.exec_cmd("${concatStringsSep " & " config.modules.autoStart}"))
                 end)
               '';
           };
