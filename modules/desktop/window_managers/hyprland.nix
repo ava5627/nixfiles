@@ -40,6 +40,9 @@ in {
             require("hyprmain")
           '';
         };
+        xdg.configFile = {
+          "hypr/wallpaper.jpg".source = "${config.dotfiles.config}/camp_fire.jpg";
+        };
         services = {
           hyprpaper = {
             enable = true;
@@ -47,7 +50,7 @@ in {
               wallpaper = [
                 {
                   monitor = "";
-                  path = "${config.dotfiles.config}/camp_fire.jpg";
+                  path = "${config.home.xdg.configHome}/hypr/camp_fire.jpg";
                   fit_mode = "fill";
                 }
               ];
