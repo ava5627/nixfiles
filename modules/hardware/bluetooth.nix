@@ -7,8 +7,9 @@ with lib;
 with lib.my; let
   cfg = config.modules.hardware.bluetooth;
 in {
-  options.modules.hardware.bluetooth = {
-    enable = mkBool true "Bluetooth support";
+  options.modules = {
+    hardware.bluetooth.enable = mkBool true "Bluetooth support";
+    desktop.bluetooth.applet.enable = mkBool true "Bluetooth applet";
   };
   config = mkIf cfg.enable {
     hardware.bluetooth = {
@@ -22,6 +23,6 @@ in {
     services.blueman = {
        enable = true;
     };
-    home.services.blueman-applet.enable = true;
+    home.services.blueman-applet.enable = config.modules.desktop.bluetooth.applet.enable;
   };
 }

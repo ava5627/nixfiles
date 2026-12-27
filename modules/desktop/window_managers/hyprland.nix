@@ -24,7 +24,10 @@ in {
         portalPackage = hyprpkgs.xdg-desktop-portal-hyprland;
       };
       modules.desktop = {
+        dunst.enable = false;
         flameshot.enable = false;
+        bluetooth.applet.enable = false;
+        networking.applet.enable = false;
       };
       home = {
         wayland.windowManager.hyprland = {
@@ -93,12 +96,37 @@ in {
             enable = true;
             systemd.enable = true;
             settings = {
+              modules = {
+                center = [
+                  "Window Title"
+                ];
+                left = [
+                  "Workspaces"
+                ];
+                right = [
+                  "SystemInfo"
+                  [
+                    "Tray"
+                    "Notifications"
+                    "Tempo"
+                    "Settings"
+                  ]
+                ];
+              };
               workspaces = {
                 visibility_mode = "MonitorSpecific";
+                group_by_monitor = true;
+                invert_scrolling_direction = "Mouse";
+                indicator_format = "NameAndIcons";
               };
               tempo = {
                 weather_location = {
                   City = "Denver";
+                };
+              };
+              systeminfo = {
+                temperature = {
+                  units = "C";
                 };
               };
               appearance = {
