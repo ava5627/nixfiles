@@ -60,6 +60,11 @@ in {
           ashell = {
             enable = true;
             systemd.enable = true;
+            settings = {
+              workspaces = {
+                visibility_mode = "MonitorSpecific";
+              };
+            };
           };
         };
       };
