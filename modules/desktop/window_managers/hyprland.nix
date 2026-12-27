@@ -33,6 +33,7 @@ in {
       home = {
         wayland.windowManager.hyprland = {
           enable = true;
+          systemd.enable = false;
           configType = "lua";
           plugins = [
             hyprcapture
