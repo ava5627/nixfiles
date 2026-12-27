@@ -12,7 +12,7 @@
         lutris.enable = false;
         others.enable = true;
       };
-      qtile.enable = true;
+      qtile.enable = false;
       hyprland.enable = true;
     };
     dev.latex.enable = true;

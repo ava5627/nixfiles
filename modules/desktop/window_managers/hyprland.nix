@@ -117,14 +117,13 @@ in {
                 visibility_mode = "MonitorSpecific";
                 group_by_monitor = true;
                 invert_scrolling_direction = "Mouse";
-                indicator_format = "NameAndIcons";
               };
               tempo = {
                 weather_location = {
                   City = "Denver";
                 };
               };
-              systeminfo = {
+              system_info = {
                 temperature = {
                   units = "Celsius";
                 };
