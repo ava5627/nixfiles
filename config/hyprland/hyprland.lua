@@ -310,6 +310,7 @@ hl.bind(mainMod .. " + K",  hl.dsp.focus({ direction = "down" }))
 -- Switch workspaces with mainMod + [0-9]
 -- Move active window to a workspace with mainMod + SHIFT + [0-9]
 for i = 1, 9 do
+    key = tostring(i)
     hl.bind(mainMod .. " + " .. key,             hl.dsp.focus({ workspace = i}))
     hl.bind(mainMod .. " + SHIFT + " .. key,     hl.dsp.window.move({ workspace = i }))
     hl.bind(mainMod .. " + CTRL + " .. key,      hl.dsp.window.move({ workspace = i, follow = true }))
@@ -393,19 +394,20 @@ hl.window_rule({
 })
 
 local workspace_monitors = {
-    1: "DP-3",
-    2: "DP-3",
-    3: "DP-3",
-    4: "DP-1",
-    5: "DP-1",
-    6: "DP-1",
-    7: "DP-2",
-    8: "DP-2",
-    9: "DP-2",
+    1 = "DP-3",
+    2 = "DP-3",
+    3 = "DP-3",
+    4 = "DP-1",
+    5 = "DP-1",
+    6 = "DP-1",
+    7 = "DP-2",
+    8 = "DP-2",
+    9 = "DP-2",
 }
 for i = 1, 9 do
     hl.workspace_rule({
-        workspace = i
+        workspace = tostring(i),
         monitor   = workspace_monitors[i],
     })
 end
+
