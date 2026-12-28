@@ -49,6 +49,16 @@ in {
           mpvScripts.modernz # mpv ui enhancement
         ];
       };
+      programs.swappy = {
+        enable = true;
+        settings = {
+          Default = {
+            save_dir = "$HOME/Pictures/Screenshots";
+            early_exit = true;
+            show_panel = true;
+          };
+        };
+      };
       home.shellAliases = {
         cam = ''mpv av://v4l2:/dev/video0 --profile=low-latency --untimed --demuxer-lavf-o=video_size=1920x1080'';
       };
@@ -78,7 +88,6 @@ in {
       file-roller # archive manager
       grim # screenshot tool - takes screenshot
       slurp # screenshot tool - selects area
-      waytator # screenshot tool - annotates screenshot
 
       # shell scripts
       (writers.writeBashBin "edit_configs" (builtins.readFile "${config.dotfiles.bin}/rofi/edit_configs"))

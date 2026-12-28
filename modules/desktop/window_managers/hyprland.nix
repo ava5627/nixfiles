@@ -72,24 +72,13 @@ in {
         hyprtoolkit = {
           enable = true;
         };
-        satty = {
-          enable = true;
-          settings = {
-            general = {
-              fullscreen = true;
-              copy-command = "wl-copy";
-              output-filename = "~/Pictures/Screenshots/screenshot-%Y-%m-%d_%H:%M:%S.png";
-            };
-          };
-        };
       };
     };
     services.displayManager.sddm.wayland.enable = true;
     environment.systemPackages = with pkgs; [
       hyprpicker
       hyprshutdown
-      grim
-      slurp
+      hyprshot
     ];
   };
 }
