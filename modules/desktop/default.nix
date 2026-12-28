@@ -30,7 +30,7 @@ in {
       notifications.enable = true;
       bars.enable = true;
       firefox.enable = true;
-      flameshot.enable = mkDefault true;
+      flameshot.enable = false;
       kitty.enable = true;
       zathura.enable = true;
       discord.enable = true;
