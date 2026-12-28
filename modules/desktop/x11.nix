@@ -29,6 +29,7 @@ with lib.my; {
         scriptPath = ".local/share/xsession";
         profilePath = ".local/share/xprofile";
       };
+      pointerCursor.x11.enable = true;
     };
     environment.systemPackages = with pkgs; [
       xclip # clipboard manager
