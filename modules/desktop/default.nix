@@ -49,13 +49,14 @@ in {
           mpvScripts.modernz # mpv ui enhancement
         ];
       };
-      programs.swappy = {
+      programs.satty = {
         enable = true;
         settings = {
-          Default = {
-            save_dir = "$HOME/Pictures/Screenshots";
-            early_exit = true;
-            show_panel = true;
+          general = {
+            fullscreen = true;
+            copy-command = "wl-copy";
+            output-filename = "~/Pictures/Screenshots/screenshot-%Y-%m-%d_%H:%M:%S.png";
+            early-exit = ["all"];
           };
         };
       };
