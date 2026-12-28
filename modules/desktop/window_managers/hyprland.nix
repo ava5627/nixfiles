@@ -15,8 +15,6 @@ in {
   options.modules.desktop.hyprland.enable = mkEnableOption "hyprland";
   config = mkMerge [
     (mkIf (cfg.enable) {
-      modules.desktop.wayland.enable = true;
-      home.programs.feh.enable = true;
       programs.hyprland = {
         enable = true;
         withUWSM = true;
@@ -25,10 +23,10 @@ in {
         portalPackage = hyprpkgs.xdg-desktop-portal-hyprland;
       };
       modules.desktop = {
-        dunst.enable = false;
+        wayland.enable = true;
         flameshot.enable = false;
-        bluetooth.applet.enable = false;
-        networking.applet.enable = false;
+        bars.provider = "ashell";
+        notifications.provider = "ashell";
       };
       home = {
         wayland.windowManager.hyprland = {
@@ -82,79 +80,10 @@ in {
           hyprpolkitagent = {
             enable = true;
           };
-          # swaync = {
-          #   enable = false;
-          #   settings = {
-          #     widgets = [
-          #       "title"
-          #       "dnd"
-          #       "menubar"
-          #       "mpris"
-          #       "volume"
-          #       "notifications"
-          #     ];
-          #     # widget-config = {
-          #     #   menubar = {
-          #     #     "buttons#color" = {
-          #     #       label = "Color Picker";
-          #     #       actions = [
-          #     #         {
-          #     #           label = "Pick Color";
-          #     #           command = "hyprpicker";
-          #     #         }
-          #     #       ];
-          #     #     };
-          #     #   };
-          #     # };
-          #   };
-          # };
         };
         programs = {
           hyprtoolkit = {
             enable = true;
-          };
-          ashell = {
-            enable = true;
-            systemd.enable = true;
-            settings = {
-              modules = {
-                center = [
-                  "WindowTitle"
-                ];
-                left = [
-                  "Workspaces"
-                ];
-                right = [
-                  "SystemInfo"
-                  [
-                    "Tray"
-                    "Notifications"
-                    "Tempo"
-                    "Settings"
-                  ]
-                ];
-              };
-              workspaces = {
-                visibility_mode = "MonitorSpecific";
-                group_by_monitor = true;
-                invert_scrolling_direction = "Mouse";
-              };
-              tempo = {
-                weather_location = {
-                  City = "Denver";
-                };
-              };
-              system_info = {
-                temperature = {
-                  units = "Celsius";
-                };
-              };
-              appearance = {
-                bar = {
-                  surface = "solid";
-                };
-              };
-            };
           };
         };
       };

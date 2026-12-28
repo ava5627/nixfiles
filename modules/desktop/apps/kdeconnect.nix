@@ -15,6 +15,6 @@ in {
     };
     # the indicator doesn't start on login so we need to restart it
     # this is because there is no systemd target for after qtile's systray is started
-    modules.autoStart = optionals config.modules.desktop.qtile.enable ["systemctl restart --user kdeconnect-indicator"];
+    modules.autoStart = optional config.modules.desktop.qtile.enable "systemctl restart --user kdeconnect-indicator";
   };
 }

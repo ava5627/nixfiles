@@ -6,9 +6,9 @@
 }:
 with lib; let
   iniFormat = pkgs.formats.ini {};
-  cfg = config.modules.desktop.dunst;
+  cfg = config.modules.desktop.notifications.dunst;
 in {
-  options.modules.desktop.dunst.enable = mkEnableOption "Dunst";
+  options.modules.desktop.notifications.dunst.enable = mkEnableOption "Dunst";
   config = mkIf cfg.enable {
     home.services.dunst = {
       enable = true;

@@ -24,9 +24,12 @@ in {
           ];
       };
     };
+    modules.desktop = {
+      bars.provider = "built-in";
+      notifications.provider = "dunst";
+    };
     services.displayManager.defaultSession = mkDefault "qtile";
     services.picom.enable = true;
-    home.programs.feh.enable = true;
 
     environment.systemPackages = with pkgs; [
       xcolor # color picker
@@ -45,18 +48,21 @@ in {
           fi
         '';
     };
-    home.xdg.configFile = {
-      "qtile/wallpaper.jpg".source = "${config.dotfiles.config}/camp_fire.jpg";
-      "qtile/autostart.sh" = {
-        text = ''
-          #!/usr/bin/env bash
-          ${concatStringsSep " &\n" config.modules.autoStart} &
-        '';
-        executable = true;
+    home = {
+      programs.feh.enable = true;
+      xdg.configFile = {
+        "qtile/wallpaper.jpg".source = "${config.dotfiles.config}/camp_fire.jpg";
+        "qtile/autostart.sh" = {
+          text = ''
+            #!/usr/bin/env bash
+            ${concatStringsSep " &\n" config.modules.autoStart} &
+          '';
+          executable = true;
+        };
       };
-    };
-    home.home.shellAliases = {
-      qlog = "clear && tail -f ~/.local/share/qtile/qtile.log -n 50";
+      home.shellAliases = {
+        qlog = "clear && tail -f ~/.local/share/qtile/qtile.log -n 50";
+      };
     };
   };
 }

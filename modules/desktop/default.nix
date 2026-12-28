@@ -27,7 +27,8 @@ in {
       };
     };
     modules.desktop = {
-      dunst.enable = mkDefault true;
+      notifications.enable = true;
+      bars.enable = true;
       firefox.enable = true;
       flameshot.enable = mkDefault true;
       kitty.enable = true;
@@ -102,6 +103,6 @@ in {
     #   };
     # };
     modules.autoStart =
-      optionals cfg.insync.autoStart ["insync start"];
+      optional cfg.insync.autoStart "insync start";
   };
 }

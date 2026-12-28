@@ -105,7 +105,7 @@ in {
         "dunst/dunstrc.d/00-tokyo-night.conf" = let
           iniFormat = pkgs.formats.ini {};
         in {
-          enable = config.modules.desktop.dunst.enable;
+          enable = config.modules.desktop.notifications.dunst.enable;
           source = iniFormat.generate "tokyonight-dunst" {
             urgency_low = cfg.dunst.urgency_low;
             urgency_normal = cfg.dunst.urgency_normal;
