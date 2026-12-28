@@ -11,8 +11,11 @@ in {
   options.modules.desktop.wayland.enable = mkBool true "Wayland";
   config = mkIf cfg.enable {
     environment.systemPackages = with pkgs; [
-      wl-clipboard
-      wlr-randr
+      wl-clipboard # clipboard manager
+      wlr-randr # display configuration tool
+      grim # screenshot tool - takes screenshot
+      slurp # screenshot tool - selects area
+      waytator # screenshot tool - annotates screenshot
     ];
   };
 }

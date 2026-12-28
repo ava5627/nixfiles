@@ -76,6 +76,9 @@ in {
       kdePackages.kdenlive # video editor
       libreoffice # office suite
       file-roller # archive manager
+      grim # screenshot tool - takes screenshot
+      slurp # screenshot tool - selects area
+      waytator # screenshot tool - annotates screenshot
 
       # shell scripts
       (writers.writeBashBin "edit_configs" (builtins.readFile "${config.dotfiles.bin}/rofi/edit_configs"))
