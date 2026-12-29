@@ -17,8 +17,8 @@ in {
     };
     modules.desktop = {
       wayland.enable = true;
-      bars.provider = "ashell";
-      notifications.provider = "ashell";
+      bars.provider = "noctalia";
+      notifications.provider = "noctalia";
     };
     home = {
       wayland.windowManager.hyprland = {
@@ -71,6 +71,10 @@ in {
       programs = {
         hyprtoolkit = {
           enable = true;
+        };
+        noctalia = {
+          enable = true;
+          systemd.enable = true;
         };
       };
     };

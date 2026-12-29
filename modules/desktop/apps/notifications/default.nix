@@ -10,7 +10,7 @@ in {
   options.modules.desktop.notifications = {
     enable = mkEnableOption "Notifications Module";
     provider = mkOption {
-      type = types.enum ["dunst" "swaync" "ashell"];
+      type = types.enum ["none" "dunst" "swaync" "ashell" "noctalia"];
       default = "dunst";
       description = ''
         The notification provider to use.

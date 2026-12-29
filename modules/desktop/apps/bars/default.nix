@@ -11,7 +11,7 @@ in {
   options.modules.desktop.bars = {
     enable = mkEnableOption "Bars";
     provider = mkOption {
-      type = types.enum ["built-in" "ashell"];
+      type = types.enum ["built-in" "ashell" "noctalia"];
       default = "built-in";
       description = ''The bar provider to use.'';
     };
